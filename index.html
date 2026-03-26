@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time to-do-list</title>
+    <style>
+       
+        ul{
+            list-style-type:none;
+            text-align: center;
+            flex-direction: column;
+            gap: 70px;
+        }
+        li{
+            margin-bottom: 20px;
+        }
+        h1{
+            text-align: center;
+        }
+        input{
+            text-align: center;
+        }
+        .container {
+            text-align: center;
+            display: flex;  
+            justify-content: center;  /* Centers horizontally        */
+            align-items: center;     /* Centers vertically          */
+            height: 10vh;           /* Takes up full screen height */
+            background-color: cyan;
+        }
+        button{
+            color: cyan;
+            background-color: black;
+        }
+        .hello{
+            margin-left: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div style="background-color: blue;">
+    <h1>Real-Time To-Do-List</h1>
+    </div>
+    <div class="container">
+    <input type="text" id="taskinput" placeholder="add a new task">
+    <button onclick="addtask()" style="margin-left: 30px;">Add Task</button>
+    </div>
+    
+    <ul id="tasklist">
+    </ul>
+    
+    <script>
+          document.body.style.backgroundColor = "cyan";
+        function addtask()
+        {
+            var taskinput = document.getElementById('taskinput');
+            var tasklist = document.getElementById('tasklist');
+            var newtasktext = taskinput.value;
+            if(newtasktext.trim()==="")
+            {
+                alert('Please enter a task.');
+                return;
+            }
+            else
+            {
+               var newtaskitem = document.createElement('li');
+               newtaskitem.innerText = newtasktext.toUpperCase();
+               var removebutton = document.createElement('button');
+               removebutton.innerText = '  --remove'; 
+               removebutton.className="hello";
+               removebutton.onclick = function()
+               {
+                   tasklist.removeChild(newtaskitem);
+               }
+
+               newtaskitem.appendChild(removebutton);
+               tasklist.appendChild(newtaskitem);
+               taskinput.value="";
+           }
+        }
+    </script>
+</body>
+</html>
